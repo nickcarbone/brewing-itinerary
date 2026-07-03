@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Dossier — Ten Cities for a Brewing Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3ede1;
+    --parchment:#eae1cd;
+    --ink:#241f18;
+    --ink-soft:#4a4234;
+    --malt:#b8863b;
+    --malt-deep:#8a6428;
+    --hop:#4f6b3f;
+    --hop-deep:#374d2c;
+    --rule:#c9bda0;
+    --white:#fffdf8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'EB Garamond', serif;
+    font-size:18px;
+    line-height:1.55;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:96px 0 64px;
+    border-bottom:1px solid var(--rule);
+    position:relative;
+    background:
+      radial-gradient(ellipse at top right, rgba(184,134,59,0.10), transparent 55%),
+      radial-gradient(ellipse at bottom left, rgba(79,107,63,0.09), transparent 55%);
+  }
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    color:var(--hop-deep);
+    font-weight:500;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    display:inline-block;
+    width:34px;height:1px;
+    background:var(--malt);
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.02;
+    margin:0 0 22px;
+    max-width:820px;
+  }
+  h1 em{font-style:italic;color:var(--malt-deep);font-weight:500;}
+  .dek{
+    font-size:20px;
+    max-width:640px;
+    color:var(--ink-soft);
+    margin:0 0 30px;
+  }
+  .hero-meta{
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    font-family:'Jost',sans-serif;
+    font-size:12.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-top:24px;
+    border-top:1px solid var(--rule);
+    margin-top:8px;
+  }
+  .hero-meta strong{display:block;color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:19px;text-transform:none;letter-spacing:0;font-weight:600;margin-top:3px;}
+
+  /* ---------- SECTION LABELS ---------- */
+  .section-label{
+    font-family:'Jost',sans-serif;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--malt-deep);
+    font-weight:600;
+    margin:0 0 8px;
+  }
+  section{padding:56px 0;}
+  section.divider-top{border-top:1px solid var(--rule);}
+  h2.section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:36px;
+    margin:0 0 20px;
+  }
+
+  /* ---------- METHOD NOTE ---------- */
+  .method{
+    background:var(--white);
+    border:1px solid var(--rule);
+    padding:28px 32px;
+    font-size:16.5px;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .method ul{margin:10px 0 0;padding-left:20px;}
+  .method li{margin-bottom:4px;}
+
+  /* ---------- TIER TAGS ---------- */
+  .tier{
+    display:inline-block;
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:2px;
+  }
+  .tier.obvious{background:rgba(184,134,59,0.18);color:var(--malt-deep);}
+  .tier.wildcard{background:rgba(79,107,63,0.16);color:var(--hop-deep);}
+
+  /* ---------- RANK TABLE ---------- */
+  .rank-table-scroll{overflow-x:auto;margin-top:8px;}
+  table.rank{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--white);
+    font-size:15.5px;
+    min-width:920px;
+  }
+  table.rank th, table.rank td{
+    border:1px solid var(--rule);
+    padding:11px 13px;
+    text-align:left;
+    vertical-align:top;
+  }
+  table.rank thead th{
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    background:var(--parchment);
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  table.rank td.city{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:18px;
+    white-space:nowrap;
+  }
+  table.rank td.num{font-family:'Jost',sans-serif;font-size:13px;color:var(--ink-soft);}
+
+  /* ---------- CITY CARDS ---------- */
+  .city{
+    background:var(--white);
+    border:1px solid var(--rule);
+    margin-bottom:28px;
+    position:relative;
+  }
+  .city-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    padding:26px 32px 18px;
+    border-bottom:1px solid var(--rule);
+    flex-wrap:wrap;
+  }
+  .city-name{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:32px;
+    margin:0;
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+  }
+  .city-name .rank-no{
+    font-family:'Jost',sans-serif;
+    font-size:14px;
+    color:var(--malt);
+    font-weight:600;
+  }
+  .city-country{
+    font-family:'Jost',sans-serif;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .city-body{padding:24px 32px 30px;}
+  .verdict{
+    font-size:18px;
+    font-style:italic;
+    color:var(--ink-soft);
+    border-left:3px solid var(--malt);
+    padding-left:16px;
+    margin:0 0 22px;
+  }
+  .crit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 32px;
+    margin-bottom:8px;
+  }
+  @media(max-width:640px){.crit-grid{grid-template-columns:1fr;}}
+  .crit{border-top:1px solid var(--rule);padding-top:10px;}
+  .crit-label{
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--hop-deep);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .crit-val{font-size:16px;color:var(--ink);}
+  .caveat{
+    margin-top:20px;
+    background:var(--parchment);
+    border-left:3px solid var(--ink-soft);
+    padding:12px 16px;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .caveat strong{color:var(--ink);}
+
+  /* ---------- VISA CALLOUT ---------- */
+  .callout{
+    background:var(--ink);
+    color:var(--cream);
+    padding:36px 40px;
+    margin-top:8px;
+  }
+  .callout h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    margin:0 0 12px;
+    color:var(--malt);
+  }
+  .callout p{margin:0 0 12px;color:#d9d0bd;}
+  .callout p:last-child{margin-bottom:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--rule);
+    padding:36px 0 60px;
+    font-family:'Jost',sans-serif;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+  }
+
+  a{color:var(--malt-deep);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Field Dossier · Brewing Education Abroad</div>
+    <h1>Ten cities for a <em>2–3 month</em><br>immersion in brewing's<br>art and science.</h1>
+    <p class="dek">Central and Eastern Europe first, with a few honest detours — ranked against classroom access, industrial proximity, hop and barley terroir, and the unglamorous logistics of moving a family for a season.</p>
+    <div class="hero-meta">
+      <div>Window<strong>2–3 months</strong></div>
+      <div>Learning mode<strong>Formal + informal mix</strong></div>
+      <div>Household<strong>Solo or family — undecided</strong></div>
+      <div>Budget<strong>Not the constraint</strong></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-label">Before the list</div>
+    <h2 class="section-title">How this was scored</h2>
+    <div class="method">
+      Every entry below was checked against a real, currently-operating institution or industrial anchor — not general beer-tourism vibes. Where a city is a genuinely strong pick because of an English-language program with open 2026 dates, that's flagged. Where a city earns its place on hop/barley terroir or brewing culture but has no matching classroom program, that's flagged too, honestly, rather than papered over.
+      <ul>
+        <li><strong>Obvious</strong> = the brewing-industry establishment answer — real institutions, real infrastructure, no surprises.</li>
+        <li><strong>Wildcard</strong> = defensible on the merits but off the beaten path, usually trading formal coursework for terroir, cost, or a specific niche.</li>
+        <li>Every city meets the safety and general livability bar. None are ranked on vibes alone — the sourcing is in the criteria grid for each.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">The ranking at a glance</h2>
+    <div class="rank-table-scroll">
+      <table class="rank">
+        <thead>
+          <tr>
+            <th style="width:26px">#</th>
+            <th>City</th>
+            <th>Type</th>
+            <th>Anchor institution / industry</th>
+            <th>Hop / barley proximity</th>
+            <th>Airport &amp; rail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="city">Munich / Freising</td><td>Obvious</td><td>Doemens Academy — WBA 12-wk Diploma, Weihenstephan (TUM)</td><td>Hallertau — largest hop region on earth, 30 min away</td><td>MUC major hub · ICE rail</td></tr>
+          <tr><td class="num">2</td><td class="city">Prague</td><td>Obvious</td><td>VŠCHT fermentation dept. (est. 1816), RIBM research institute</td><td>1 hr to Plzeň, day trip to Žatec (Saaz)</td><td>PRG hub · strong rail</td></tr>
+          <tr><td class="num">3</td><td class="city">Berlin</td><td>Obvious</td><td>VLB Berlin — Certified Brewmaster (6 mo, longest pedigree, 1883)</td><td>Weak — not near hop/barley country</td><td>BER hub · Germany's best rail node</td></tr>
+          <tr><td class="num">4</td><td class="city">Plzeň (Pilsen)</td><td>Wildcard</td><td>Birthplace of pilsner lager (1842) — Prazdroj/Gambrinus</td><td>Saaz hops brewed with regionally; Žatec ~1 hr</td><td>No airport — 1 hr train to Prague</td></tr>
+          <tr><td class="num">5</td><td class="city">Vienna</td><td>Obvious</td><td>No flagship English brewing academy — livability/base play</td><td>Weak directly; well-placed for day trips</td><td>VIE hub · best regional rail nexus</td></tr>
+          <tr><td class="num">6</td><td class="city">Ljubljana</td><td>Wildcard</td><td>Slovenian Institute of Hop Research and Brewing, Žalec (45 min)</td><td>Savinja Valley — among Europe's top hop regions</td><td>Small airport · limited direct rail</td></tr>
+          <tr><td class="num">7</td><td class="city">Bamberg</td><td>Wildcard</td><td>Highest brewery density on earth (9 in ~78k people); rauchbier</td><td>Bavarian barley country; Hallertau within reach</td><td>No airport — 1 hr to Nuremberg</td></tr>
+          <tr><td class="num">8</td><td class="city">Kraków</td><td>Wildcard</td><td>Fast-growing craft scene; no formal brewing academy</td><td>Lublin hop region ~3.5 hr away — real but not close</td><td>KRK airport · good rail</td></tr>
+          <tr><td class="num">9</td><td class="city">Cologne</td><td>Wildcard</td><td>Kölsch culture — top-fermentation tradition, ~25 house brands</td><td>Weak; Belgian hop country (Poperinge) 2+ hr</td><td>CGN airport · major rail hub</td></tr>
+          <tr><td class="num">10</td><td class="city">Bratislava</td><td>Wildcard</td><td>Small but growing craft scene; no flagship academy</td><td>Weak directly</td><td>1 hr from Vienna by train — piggybacks on VIE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">The Callout</div>
+    <div class="callout">
+      <h3>The Schengen 90/180 problem</h3>
+      <p>As an American, you get 90 days in any rolling 180-day window across the entire Schengen area — not per country. A clean 2-month stay is fine on a tourist basis. A 3-month stay, or anything that stacks against other EU travel this year (including trips tied to your Italian citizenship case), can blow past the limit.</p>
+      <p>The clean fix is enrollment-based: Germany issues student/training visas tied to a program like the Doemens Diploma, which resets the clock and can extend to a spouse and child. Czech Republic and Slovenia have equivalent long-stay visa categories tied to study, but they're less turnkey than Germany's. If Munich is the pick, this is worth confirming with Doemens directly before you book anything.</p>
+    </div>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">The Field Notes</div>
+    <h2 class="section-title">City by city</h2>
+
+    <!-- MUNICH -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">01</span>Munich / Freising</h2>
+          <div class="city-country">Bavaria, Germany</div>
+        </div>
+        <span class="tier obvious">Obvious</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">The one city where the school, the hop fields, the malting infrastructure, and a research university sit inside a 30-minute radius of each other. If completeness is the goal, this is the answer, not just a good option.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">Doemens Academy (Gräfelfing) — WBA International Diploma in Brewing Technology, 12 weeks, English, entirely in Munich for 2026. Next cohort March 9–May 29, 2026, ends with a European brewery study tour.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">Freising is branded "Gateway to the Hallertau" — 30 min from Weihenstephan (TUM), the oldest continuously operating brewery on earth (1040 AD).</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">Hallertau: the world's largest contiguous hop-growing area, ~38% of global hop production, immediately north of the city. Dense Bavarian malting-barley infrastructure throughout.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">MUC is a major international hub; ICE rail connects to all of Germany and Austria in hours.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Large, wealthy, consistently ranked among Europe's safest big cities; strong international-school infrastructure for Julian.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Germany's most expensive city — a real tradeoff given budget isn't the binding constraint but is still worth naming.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> Bavarian German dialect is a real wall even for German speakers; the program is 12 weeks, so a 3-month stay has slack, a 2-month stay doesn't.</div>
+      </div>
+    </div>
+
+    <!-- PRAGUE -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">02</span>Prague</h2>
+          <div class="city-country">Czech Republic</div>
+        </div>
+        <span class="tier obvious">Obvious</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">The strongest #2 if cost, a different beer lineage, or Slavic-language immersion (relevant to your Russian study) pulls you that direction.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">VŠCHT's Department of Fermentation Chemistry and Bioengineering has run the country's top brewing/malting program since 1816. RIBM (Research Institute of Brewing and Malting) runs professional trainings; Prague Beer Academy offers shorter English/Russian courses, more consumer-facing than VŠCHT.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">One hour by train to Plzeň (birthplace of pilsner); day trips to Žatec, the Saaz hop region.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">Žatec/Saaz — a UNESCO-listed hop landscape, one of only four "noble" hop varieties worldwide, plus the Hop Research Institute. Moravian barley feeds the country's malting industry.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">PRG is a real hub; strong rail to Germany, Austria, Poland.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Ranks among Europe's safer large cities; large, well-established expat community; Americans are generally well-regarded.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Materially cheaper than Munich or Berlin.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> the most rigorous coursework (VŠCHT) is academic-track and Czech-language-heavy; the accessible English options are shorter and more tourist-oriented than Doemens or VLB.</div>
+      </div>
+    </div>
+
+    <!-- BERLIN -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">03</span>Berlin</h2>
+          <div class="city-country">Germany</div>
+        </div>
+        <span class="tier obvious">Obvious</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">The most academically serious brewing institution on this whole list — undercut by the one criterion it fails outright: proximity to actual hop and barley country.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">VLB Berlin (founded 1883) — Certified Brewmaster Course, English-language, the deepest and most internationally recognized program checked in this research. Full course is 6 months (Jan–June), longer than your window; shorter modules and seminars exist separately.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">Tied academically to TU Berlin's Chair of Brewing Science; strong lab and pilot-brewery facilities on campus.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">This is the weak link — Berlin is not near a major hop or barley growing region.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">BER international hub; the best rail connectivity node in Germany.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Huge, dynamic, very international; excellent parks and family infrastructure.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Cheaper than Munich, pricier than Prague or Kraków.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> the flagship program runs a full 6 months. Fitting your 2–3 month window means auditing a partial block, which changes what credential (if any) you walk away with — worth a direct call to VLB before ruling it in or out.</div>
+      </div>
+    </div>
+
+    <!-- PLZEN -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">04</span>Plzeň (Pilsen)</h2>
+          <div class="city-country">Czech Republic</div>
+        </div>
+        <span class="tier wildcard">Wildcard</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">Ground zero, literally, for the most consumed beer style on the planet. The industrial access here is unmatched anywhere on this list; the classroom access is not.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">No standalone brewing academy comparable to Doemens or VLB. Pilsner Urquell runs structured tapster/production training internally (not built for outside long-term students), plus visitor and technical tours.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">This is where pale lager was invented in 1842 — Pilsner Urquell and Gambrinus both brew here, with 9km of historic lagering cellars still in partial use.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">Saaz hops are used regionally; Žatec is roughly an hour away, with the UNESCO hop landscape and Hop Research Institute.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">No airport of its own — brewery is a 5–10 min walk from the main train station, and it's a 1-hour train to Prague's PRG.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Solidly safe, walkable mid-size Czech city (~170,000), less touristed and cheaper than Prague.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Cheaper than Prague.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> this only works well as a primary base if you're comfortable substituting industrial immersion and self-directed study for a formal diploma — or pairing it with short Prague/Munich coursework.</div>
+      </div>
+    </div>
+
+    <!-- VIENNA -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">05</span>Vienna</h2>
+          <div class="city-country">Austria</div>
+        </div>
+        <span class="tier obvious">Obvious</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">The livability play. No flagship brewing academy to anchor the trip, but the strongest "base and radiate" city on the list if quality of life outweighs being inside the industry's ground zero.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">No dedicated English-language brewing academy identified in this research — the gap that keeps it out of the top tier.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">Resurgent Vienna beer culture with a growing craft scene, but not an industrial center on the scale of Munich, Prague, or Plzeň.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">Not directly on a hop or barley belt, but exceptionally well positioned for day/weekend trips into both Bavaria and Bohemia.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">VIE international hub; arguably the best regional rail nexus in this list — 2.5 hrs to Prague, ~4 to Munich.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Consistently ranks among the world's most livable and safest cities; excellent for families.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Comparable to Munich — not a budget pick.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> pick this one only if you're deliberately trading "inside the industry" for "best base to live well and travel from" — it's a different kind of trip, not a lesser version of Munich or Prague.</div>
+      </div>
+    </div>
+
+    <!-- LJUBLJANA -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">06</span>Ljubljana</h2>
+          <div class="city-country">Slovenia</div>
+        </div>
+        <span class="tier wildcard">Wildcard</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">The genuine surprise of this research. Slovenia sits among the world's top hop-producing nations, and almost nobody in the American brewing-education conversation mentions it.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">No large-scale English-language brewing academy on the order of Doemens or VLB. The Slovenian Institute of Hop Research and Brewing (IHPS) in Žalec is a genuine research institution but oriented toward agronomy and industry, not a diploma track for foreign students.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">~100 microbreweries in a country of 2 million people; a real, dense craft scene concentrated in and around Ljubljana.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">The Savinja Valley, 45 minutes from Ljubljana, is one of Europe's major hop regions — sourcing puts it 3rd–5th globally depending on the source, worth verifying directly with IHPS if this becomes a serious contender. Home of Styrian Golding and Aurora hop varieties.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">Smaller international airport with fewer direct routes; limited direct international rail compared to Vienna or Munich.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Small, walkable, very safe capital; repeatedly ranked among the world's top food-and-livability cities.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Noticeably cheaper than Vienna or Munich.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> genuinely worth a direct inquiry to IHPS about whether they host any foreign students or short courses — this research did not surface one, which doesn't mean it doesn't exist informally.</div>
+      </div>
+    </div>
+
+    <!-- BAMBERG -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">07</span>Bamberg</h2>
+          <div class="city-country">Bavaria, Germany</div>
+        </div>
+        <span class="tier wildcard">Wildcard</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">Included despite failing your own "mid-to-large" criterion outright — because the brewing immersion here is unmatched at any scale.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">No standalone academy — this is an immersion and satellite city, not a primary study location.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">Highest brewery density on earth for its size — 9 breweries in a town of ~78,000. Home of rauchbier (smoked beer), UNESCO World Heritage old town.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">Sits in Bavarian barley country; Hallertau is within a reasonable day-trip range.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">No airport — about 1 hour by train to Nuremberg.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Extremely safe, extremely kid-friendly, storybook old town.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Cheaper than Munich, comparable to smaller German cities generally.</div></div>
+        </div>
+        <div class="caveat"><strong>Fails your own brief:</strong> ~78,000 people is not mid-to-large. Listed here as a strong secondary/satellite base — e.g., pairing a Munich program with weekends in Bamberg — not a standalone pick.</div>
+      </div>
+    </div>
+
+    <!-- KRAKOW -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">08</span>Kraków</h2>
+          <div class="city-country">Poland</div>
+        </div>
+        <span class="tier wildcard">Wildcard</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">A real craft scene and a genuinely good city to live in for three months — but the honest read is that it's here on livability and cost, not on brewing-industry proximity.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">No formal brewing academy identified. Poland's craft brewing boom (post-2020, 200+ breweries nationwide) is real but education infrastructure is informal.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">Leading city of Poland's craft renaissance; breweries like Pinta and AleBrowar use domestic hops deliberately as a point of pride.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">The Lublin region is Poland's major hop-growing center (Lubelski/Lublin hop variety, agronomically close to Saaz) and home to the Polish Hop Research Institute in Puławy — but it's roughly 3.5 hours from Kraków by car, not "near" by this dossier's standard.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">KRK international airport; good domestic and regional rail.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">One of Central Europe's safest and most beautiful old towns; large student population, welcoming to foreigners.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">One of the cheapest cities on this list.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> if the hop-region proximity criterion matters as much as you originally framed it, Lublin itself is arguably the more defensible pick than Kraków — smaller, less international, but sitting inside the actual growing region.</div>
+      </div>
+    </div>
+
+    <!-- COLOGNE -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">09</span>Cologne</h2>
+          <div class="city-country">Germany</div>
+        </div>
+        <span class="tier wildcard">Wildcard</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">Included as the top-fermentation counterpoint to a list otherwise dominated by lager country — a legitimate, distinct brewing tradition, weaker on the terroir and classroom fronts.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">No flagship brewing academy identified. Kölsch is a legally defined, geographically protected style (Kölsch Konvention, 1986) with a genuinely distinct top-fermentation tradition dating to medieval monastic brewing.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">Roughly 25 Kölsch brands brewed within the city; dense brewery-restaurant (Brauhaus) culture unlike anywhere else in Germany.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">Weak — not near a major German hop region; Belgian hop country around Poperinge is 2+ hours away.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">CGN international airport; major rail hub for western Germany, Belgium, and the Netherlands.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Large, safe, very international city with a strong expat presence.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">Mid-range for Germany — cheaper than Munich, pricier than Prague.</div></div>
+        </div>
+        <div class="caveat"><strong>Honest caveat:</strong> this is a cultural-immersion pick, not an industrial or classroom one. Fine as a 2–3 week detour from a Munich or Berlin base; hard to justify as the primary anchor given your stated criteria.</div>
+      </div>
+    </div>
+
+    <!-- BRATISLAVA -->
+    <div class="city">
+      <div class="city-head">
+        <div>
+          <h2 class="city-name"><span class="rank-no">10</span>Bratislava</h2>
+          <div class="city-country">Slovakia</div>
+        </div>
+        <span class="tier wildcard">Wildcard</span>
+      </div>
+      <div class="city-body">
+        <p class="verdict">The weakest entry on this list by design — included to be transparent about the floor, not to talk you into it. Only makes sense as a budget-conscious extension of a Vienna stay.</p>
+        <div class="crit-grid">
+          <div class="crit"><div class="crit-label">Classroom</div><div class="crit-val">No flagship brewing academy or research institute identified.</div></div>
+          <div class="crit"><div class="crit-label">Industrial access</div><div class="crit-val">Small but growing craft beer scene; nowhere near the density or history of the other nine picks.</div></div>
+          <div class="crit"><div class="crit-label">Hop / barley terroir</div><div class="crit-val">No major hop or barley growing region nearby.</div></div>
+          <div class="crit"><div class="crit-label">Rail / airport</div><div class="crit-val">About 1 hour from Vienna by train — effectively piggybacks on VIE for air access.</div></div>
+          <div class="crit"><div class="crit-label">Safety &amp; livability</div><div class="crit-val">Small (~475,000), safe, walkable Danube capital.</div></div>
+          <div class="crit"><div class="crit-label">Cost</div><div class="crit-val">One of the cheapest capital cities in the EU.</div></div>
+        </div>
+        <div class="caveat"><strong>Blunt assessment:</strong> this makes the list on cost and proximity to Vienna, not on brewing merit. If you're drawn to it, you're really choosing Vienna with a cheaper mailing address.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">One More Thing You Didn't Ask</div>
+    <h2 class="section-title">Gaps worth closing before you commit</h2>
+    <div class="method">
+      <ul>
+        <li><strong>Program admission requirements:</strong> Doemens' WBA Diploma requires passing a knowledge assessment or the Concise Course first; VLB's Brewmaster course requires 3+ months of prior practical brewing experience. Neither is walk-in.</li>
+        <li><strong>International schooling:</strong> if Natalie and Julian relocate for the full stint, a 2–3 month window is short for formal school enrollment in most of these countries — you'd likely be looking at short-term international preschool/childcare programs rather than a semester placement, which narrows toward Munich, Vienna, and Berlin, all of which have mature short-stay international-family infrastructure.</li>
+        <li><strong>Health coverage:</strong> Schengen national visas typically require proof of travel/health insurance for the full stay; this is worth pricing alongside the program tuition, not after.</li>
+        <li><strong>Homebrewing legality:</strong> homebrewing for personal use is legal without a license across the EU in every country on this list, which matters if you want a home rig running in parallel with classroom work.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="padding:0;">
+      Compiled July 2026 · Sourced from Doemens Academy, VLB Berlin, Siebel Institute, VŠCHT Prague, RIBM, Pilsner Urquell/Prazdroj, Slovenian Institute of Hop Research and Brewing, and regional tourism/agricultural bodies. Program dates, tuition, and admission requirements shift — confirm directly before booking.
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
